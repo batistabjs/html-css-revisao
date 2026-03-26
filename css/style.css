@@ -1,0 +1,110 @@
+/* Configurações Gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header & Nav */
+header {
+    background-color: #1a1a1a;
+    color: #fff;
+    padding: 1rem 0;
+    border-bottom: 4px solid #007bff;
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #007bff;
+}
+
+/* Layout Principal com CSS Grid */
+.layout-grid {
+    display: grid;
+    max-width: 1100px;
+    margin: 30px auto;
+    gap: 25px;
+    padding: 0 20px;
+    
+    /* Definindo as áreas do grid */
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas: "conteudo lateral";
+}
+
+main {
+    grid-area: conteudo; /* Vincula ao nome definido acima */
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+aside {
+    grid-area: lateral; /* Vincula ao nome definido acima */
+}
+
+/* Estilização Interna */
+.widget {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+img, video {
+    width: 100%;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    background: #1a1a1a;
+    color: #888;
+    margin-top: 50px;
+}
+
+/* Responsividade (Mobile First) */
+@media (max-width: 850px) {
+    .layout-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "conteudo"
+            "lateral";
+    }
+
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
